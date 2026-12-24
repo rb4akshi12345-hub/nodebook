@@ -1,0 +1,8 @@
+{
+  "name": "nodebook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A visual library of DaVinci Resolve expressions, nodes and motion presets",
+  "scripts": { "start": "python3 -m http.server 5331" }
+}

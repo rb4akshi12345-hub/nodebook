@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodebook</title>
+<meta name="claude:search" content="Visual library for DaVinci Resolve and Fusion. Search about 50 expressions, 50 nodes and 31 motion presets, each playing live in a grid. Open one to scrub it, edit its expression or node graph, copy the nodes into Fusion, or paste your own nodes and save them as a preset. White page, grey tiles, purple halftone artwork; similar in feel to mechanisms.wiki and an After Effects expression gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400..800&family=Open+Sans:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="expressions.js"><link rel="modulepreload" href="nodes.js"><link rel="modulepreload" href="presets.js"><link rel="modulepreload" href="doc.js"><link rel="modulepreload" href="lua.js"><link rel="modulepreload" href="noise.js"><link rel="modulepreload" href="gl.js"><link rel="modulepreload" href="sketch.js"><link rel="modulepreload" href="store.js">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="#expressions">node<b>book</b></a>
+  <nav aria-label="Main"><a href="#expressions">Expressions</a><a href="#nodes">Nodes</a><a href="#presets">Presets</a><a href="#yours">Yours</a></nav>
+  <a class="btn dark" href="#make">Add a preset</a>
+</header>
+<main id="main" tabindex="-1">
+  <section id="home"><script>if(/^#([enpu]-|make)/.test(location.hash))document.getElementById("home").hidden=true</script>
+    <h1>See how Resolve moves</h1>
+    <p class="lead" id="lead">Every expression below is really running. Open one to change the numbers, watch the curve, and copy it into Fusion.</p>
+    <div class="find"><label><span class="vh">Search</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search: wiggle, loop, counter, mask" autocomplete="off"></label><button class="btn soft" id="lucky" type="button">Surprise me</button></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+    <p class="count" id="count" role="status">Loading the library</p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="item" hidden></section>
+  <section id="make" hidden>
+    <h1>Add a preset</h1>
+    <p class="lead">Paste nodes from Resolve to see how they flow, or build a graph here from nothing. Saved presets appear under Yours.</p>
+    <div class="make">
+      <div><h2>Paste from Resolve</h2><ol><li>On the Fusion page, select the nodes you want.</li><li>Copy them with Command C.</li><li>Paste below.</li></ol>
+        <label for="paste" class="vh">Fusion nodes</label><textarea id="paste" rows="9" spellcheck="false" placeholder="{ Tools = ordered() { ..."></textarea><p class="err" id="perr" role="alert"></p><button class="btn dark" id="read" type="button">Show these nodes</button></div>
+      <div><h2>Start with a shape</h2><p>Each one opens on the workbench, where you can add, connect and change nodes.</p><div class="starts" id="starts"></div>
+        <h2>Move your presets</h2><p>Copy them all as text to keep a backup or send them to someone. Paste that text on the left to bring them in.</p><button class="btn soft" id="export" type="button">Copy all my presets</button><p id="exmsg" role="status"></p></div>
+    </div>
+  </section>
+</main>
+<footer><p>Expressions and graphs run live in your browser and were checked against DaVinci Resolve 21.1 at 24 frames per second. Soft effects such as blur, glow and noise look close to Resolve, not identical.</p><p>An independent study tool, not made or endorsed by Blackmagic Design. <span id="credits"></span></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
